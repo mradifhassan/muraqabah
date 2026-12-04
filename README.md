@@ -82,9 +82,9 @@ The website is in `docs/`. To publish it: **Settings → Pages → Deploy from a
 
 ### Developers
 
-- Muhammad Radif Hassan ([@mradifhassan](https://github.com/mradifhassan))
 - [@shahriarnafissiam](https://github.com/shahriarnafissiam)
-
+- Muhammad Radif Hassan ([@mradifhassan](https://github.com/mradifhassan))
+  
 ### Project structure
 
 ```text
