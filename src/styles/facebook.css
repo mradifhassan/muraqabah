@@ -1,0 +1,64 @@
+/* Hide Reels tab and links while keeping top navigation active */
+a[href*="/reel/"],
+a[href*="/reels/"],
+div[aria-label="Reels"] {
+  display: none !important;
+}
+
+/* Clean Feed: hide posts instantly (before JS runs). The post box stays;
+   content.js hides everything after it, whatever Facebook calls it. */
+html.focusfeed-clean-feed.focusfeed-home div[role="feed"],
+html.focusfeed-clean-feed.focusfeed-home div[data-pagelet^="FeedUnit"],
+html.focusfeed-clean-feed.focusfeed-home [aria-posinset],
+[data-focusfeed-hidden] {
+  display: none !important;
+}
+
+/* Instant hard hide when Block Messenger is active */
+html.focusfeed-block-messenger a[href*="/messages"],
+html.focusfeed-block-messenger a[aria-label*="Messenger" i],
+html.focusfeed-block-messenger div[aria-label*="Messenger" i][role="dialog"],
+html.focusfeed-block-messenger div[aria-label*="Chats" i][role="dialog"],
+html.focusfeed-block-messenger div[data-pagelet*="Chat" i],
+html.focusfeed-block-messenger div[aria-label*="Chat" i] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Smooth transition for visible elements */
+[data-focus-feed-state="visible"] {
+  opacity: 1 !important;
+  transition: opacity 0.18s ease-in-out;
+}
+
+/* Posts containing a blocked word */
+[data-mq-blocked] { display: none !important; }
+
+/* Left and right sidebars on the home page */
+html.mq-fb-sidebars.focusfeed-home [role="complementary"],
+html.mq-fb-sidebars.focusfeed-home [role="navigation"][aria-label="Shortcuts"] {
+  visibility: hidden !important;
+}
+
+/* Notification button and counters */
+html.mq-fb-notifications [role="banner"] [aria-label^="Notifications" i],
+html.mq-fb-notifications [role="banner"] a[href*="/notifications"] {
+  display: none !important;
+}
+
+/* Comments */
+html.mq-fb-comments [role="article"] [role="article"],
+html.mq-fb-comments [aria-label="Write a comment" i],
+html.mq-fb-comments [aria-label^="Comment as" i] {
+  display: none !important;
+}
+
+/* Video, Marketplace and Gaming tabs */
+html.mq-fb-video-tabs [role="banner"] a[href*="/watch"],
+html.mq-fb-video-tabs [role="banner"] a[href*="/marketplace"],
+html.mq-fb-video-tabs [role="banner"] a[href*="/gaming"],
+html.mq-fb-video-tabs [role="navigation"] a[href*="/marketplace"],
+html.mq-fb-video-tabs [role="navigation"] a[href*="/gaming"] {
+  display: none !important;
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muraqabah</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="container">
+
+    <div class="lamp-zone">
+      <svg class="lamp-svg" viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="domeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2b2820"/>
+            <stop offset="0.35" stop-color="#1b1912"/>
+            <stop offset="1" stop-color="#0c0b08"/>
+          </linearGradient>
+          <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fde68a" stop-opacity="0.7"/>
+            <stop offset="1" stop-color="#f5c451" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="fadeMask" maskUnits="userSpaceOnUse" x="-60" y="30" width="260" height="125">
+            <polygon points="18,41 72,41 125,150 -35,150" fill="url(#fadeGrad)"/>
+          </mask>
+        </defs>
+
+        <!-- light beam -->
+        <g class="cone">
+          <polygon points="18,41 72,41 125,150 -35,150" fill="url(#coneGrad)"/>
+        </g>
+        <!-- tiny floating lights (nur) -->
+        <g class="motes" id="motes"></g>
+
+        <!-- floor lamp: round base, thin pole, black dome shade -->
+        <ellipse cx="45" cy="143" rx="22" ry="3.5" fill="#050505"/>
+        <ellipse cx="45" cy="141.5" rx="20" ry="3" fill="#171717"/>
+        <rect x="43.8" y="41" width="2.4" height="100" fill="#141414"/>
+        <rect x="43.8" y="41" width="0.9" height="100" fill="#3a3a3a"/>
+        <path d="M18 41 C18 25 30 18 45 18 C60 18 72 25 72 41 Z" fill="url(#domeGrad)"/>
+        <path d="M24 34 C26 27 33 23 41 22" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="45" cy="41" rx="27" ry="3.6" fill="#0a0907"/>
+        <ellipse class="bulb" cx="45" cy="41.4" rx="22" ry="2.4"/>
+
+        <!-- pull cord -->
+        <g class="cord-hit" id="cordGrab" tabindex="0" role="button" aria-label="Pull the cord">
+          <rect x="52" y="40" width="24" height="110" fill="transparent"/>
+          <line id="cordLine" x1="64" y1="43" x2="64" y2="96" stroke="#d9b84a" stroke-width="1.4" stroke-linecap="round"/>
+          <circle id="cordBead" cx="64" cy="101" r="4.5"/>
+        </g>
+      </svg>
+
+      <div class="lamp-text">
+        <div class="bismillah">بِسْمِ ٱللَّٰهِ</div>
+        <h1>Muraqabah</h1>
+        <div class="ver">v9.0</div>
+        <div class="hint" id="lampHint">Pull the cord to turn on the light</div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel" inert>
+    <div class="section-title">Blocked words</div>
+    <div class="glass-card">
+      <div class="label-title">Never show me</div>
+      <div class="subtext">Hides YouTube videos and Facebook posts that mention these words.</div>
+      <div class="inline">
+        <input type="text" id="keywordInput" placeholder="e.g. ASMR (comma for several)" />
+        <button type="button" class="glass-btn" id="addKeywordBtn">Block</button>
+      </div>
+      <div class="chips" id="keywordChips"></div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Check descriptions</div>
+          <div class="subtext">YouTube: read each video&#39;s full description before showing it. Slower and uses more data.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytDeepCheck" aria-pressed="false">OFF</button>
+      </div>
+    </div>
+    <div class="section-title">YouTube</div>
+    <div class="glass-card">
+      <div class="row">
+        <div>
+          <div class="label-title">Clean Home Feed</div>
+          <div class="subtext">Empties the home page. Search still works.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytHideHome" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Block Shorts</div>
+          <div class="subtext">Hides Shorts and redirects Shorts links.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytBlockShorts" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Suggestions</div>
+          <div class="subtext">The &quot;Up next&quot; column beside a video.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytHideRelated" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Comments &amp; Chat</div>
+          <div class="subtext">Comments and live chat.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytHideComments" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide End Screens</div>
+          <div class="subtext">Videos pushed over the player at the end.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytHideEndScreen" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Stop Autoplay</div>
+          <div class="subtext">Switches the autoplay button off.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytDisableAutoplay" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Notifications</div>
+          <div class="subtext">Bell and the number in the tab title.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytHideNotifications" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Block Explore &amp; Trending</div>
+          <div class="subtext">Also the Gaming page.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="ytHideExplore" aria-pressed="false">OFF</button>
+      </div>
+    </div>
+    <div class="section-title">Facebook</div>
+    <div class="glass-card">
+      <div class="row">
+        <div>
+          <div class="label-title">Clean Feed Mode</div>
+          <div class="subtext">Hides all posts under the post box. Stories are controlled separately.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="cleanFeedMode" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Stories</div>
+          <div class="subtext">Hides the Stories row on the home page.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="hideStories" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Sidebars</div>
+          <div class="subtext">Shortcuts, sponsored links and contacts on the home page.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="fbHideSidebars" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Notifications</div>
+          <div class="subtext">Bell and the number in the tab title.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="fbHideNotifications" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Hide Comments</div>
+          <div class="subtext">Comments under posts.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="fbHideComments" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Block Watch, Marketplace &amp; Gaming</div>
+          <div class="subtext">Hides the tabs and redirects those pages.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="fbHideVideoTabs" aria-pressed="false">OFF</button>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="row">
+        <div>
+          <div class="label-title">Block Messenger</div>
+          <div class="subtext">Blocks Messenger icon, chat popups &amp; /messages pages.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="blockMessenger" aria-pressed="false">OFF</button>
+      </div>
+
+      <div class="messenger-timer-box">
+        <div class="subtext">Block Messenger for (max 3 hours or custom):</div>
+        <div class="messenger-controls">
+          <select id="messengerDuration">
+            <option value="0">Until toggled OFF</option>
+            <option value="15">15 Minutes</option>
+            <option value="30">30 Minutes</option>
+            <option value="60">1 Hour</option>
+            <option value="120">2 Hours</option>
+            <option value="180">3 Hours (Max Preset)</option>
+            <option value="custom">Custom Time (Max 3h)...</option>
+          </select>
+          <button type="button" class="glass-btn" id="applyMessengerTimerBtn">Set Timer</button>
+        </div>
+
+        <div class="custom-time-row" id="messengerCustomRow">
+          <input type="number" id="messengerCustomValue" min="1" max="180" placeholder="Max 180m / 3h" />
+          <select id="messengerCustomUnit">
+            <option value="minutes">Minutes</option>
+            <option value="hours">Hours</option>
+          </select>
+        </div>
+        <div class="hint-err" id="messengerLimitMsg">Maximum allowed duration is 3 hours (180 minutes).</div>
+        <div class="status-pill" id="messengerTimerBanner">
+          Messenger Blocked • Left: <strong id="messengerRemaining">--:--</strong>
+        </div>
+      </div>
+    </div>
+    <div class="section-title">Attention</div>
+    <div class="glass-card">
+      <div class="row">
+        <div>
+          <div class="label-title">Grayscale</div>
+          <div class="subtext">Drains the colour so the page is less tempting.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="grayscale" aria-pressed="false">OFF</button>
+      </div>
+      <div class="divider"></div>
+      <div class="label-title">Daily time limit</div>
+      <div class="subtext">Minutes per day on each site. 0 means no limit.</div>
+      <div class="inline"><span class="subtext">YouTube</span><input type="number" class="num" min="0" max="1440" data-number="ytDailyLimit" />
+        <span class="subtext">Facebook</span><input type="number" class="num" min="0" max="1440" data-number="fbDailyLimit" /></div>
+      <div class="subtext" id="usageText"></div>
+      <div class="divider"></div>
+      <div class="row">
+        <div><div class="label-title">Break reminder</div><div class="subtext">Every so many minutes of use. 0 means off.</div></div>
+        <input type="number" class="num" min="0" max="240" data-number="breakEvery" />
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <div class="label-title">Focus Hours</div>
+          <div class="subtext">Strict Mode every day between these times (12 hours at most). Settings stay locked until the window ends.</div>
+        </div>
+        <button type="button" class="glass-toggle" data-key="scheduleEnabled" aria-pressed="false">OFF</button>
+      </div>
+      <div class="inline">
+        <input type="time" id="scheduleStart" /><span class="subtext">to</span><input type="time" id="scheduleEnd" />
+      </div>
+      <div class="hint-err" id="scheduleError">Choose a window between 1 minute and 12 hours.</div>
+    </div>
+    <div class="glass-card">
+      <div class="label-title">Strict Mode</div>
+      <div class="subtext">Locks all controls &amp; keeps options unchangeable until timer ends.</div>
+
+      <div class="focus-controls">
+        <select id="focusDuration">
+          <option value="25">25 Minutes</option>
+          <option value="30">30 Minutes</option>
+          <option value="60">60 Minutes (1 Hour)</option>
+          <option value="120">2 Hours</option>
+          <option value="180">3 Hours</option>
+          <option value="custom">Custom Time...</option>
+        </select>
+        <button type="button" class="glass-btn" id="startStrictBtn">Strict Mode</button>
+      </div>
+
+      <div class="custom-time-row" id="customTimeRow">
+        <input type="number" id="customTimeValue" min="1" placeholder="Enter time (e.g. 45)" />
+        <select id="customTimeUnit">
+          <option value="minutes">Minutes</option>
+          <option value="hours">Hours</option>
+        </select>
+      </div>
+      <div class="hint-err" id="strictError">Enter a time of up to 24 hours.</div>
+      <div class="timer-banner" id="timerBanner"></div>
+    </div>
+    </div>
+  </div>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/matcher.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

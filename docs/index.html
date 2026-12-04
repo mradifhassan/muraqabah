@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muraqabah - distraction-free Facebook and YouTube</title>
+  <meta name="description" content="A browser extension for Chrome, Brave and Firefox that removes feeds, Shorts, Reels and topics you choose to block.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><img src="images/icon.png" alt="" width="28" height="28"> Muraqabah</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#uses">Use cases</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div>
+        <h1>Open Facebook and YouTube for what you came for.</h1>
+        <p>Muraqabah is a browser extension for Chrome, Brave and Firefox. It removes the feeds, Shorts, Reels and pop-ups that pull you into scrolling, and hides topics you never want to see.</p>
+        <p><a class="button" href="#download">Download</a></p>
+      </div>
+      <img class="shot" src="images/popup.png" width="280" alt="The Muraqabah settings popup with blocked words and YouTube options">
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+
+      <h3>Blocked words</h3>
+      <p>Add a word such as <em>ASMR</em>. YouTube videos with that word in the title, channel name, description or tags are hidden from home, search and suggestions. Opening a direct link or searching for the word shows a block screen. Facebook posts containing the word are hidden too.</p>
+
+      <div class="columns">
+        <div>
+          <h3>YouTube</h3>
+          <ul>
+            <li>Clean home feed</li>
+            <li>Block Shorts</li>
+            <li>Hide suggested videos and end screens</li>
+            <li>Hide comments and live chat</li>
+            <li>Stop autoplay</li>
+            <li>Hide notifications</li>
+            <li>Block Explore, Trending and Gaming</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Facebook</h3>
+          <ul>
+            <li>Clean feed, keeping the post box</li>
+            <li>Block Reels</li>
+            <li>Hide Stories</li>
+            <li>Block Messenger, with a timer</li>
+            <li>Hide sidebars, comments and notifications</li>
+            <li>Block Watch, Marketplace and Gaming</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Attention</h3>
+          <ul>
+            <li>Strict Mode locks your settings</li>
+            <li>Daily focus hours</li>
+            <li>Daily time limit per site</li>
+            <li>Break reminders</li>
+            <li>Grayscale pages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="uses">
+      <h2>When it helps</h2>
+      <dl>
+        <dt>You study with YouTube</dt>
+        <dd>Search for the lecture, watch it, and leave. No home feed, no “Up next” column.</dd>
+        <dt>You keep returning to one kind of video</dt>
+        <dd>Block the word. It stays hidden even when you search for it.</dd>
+        <dt>You open Facebook to check one page</dt>
+        <dd>Use the search box and view the page without meeting the feed on the way.</dd>
+        <dt>You have an exam or a deadline</dt>
+        <dd>Turn on Strict Mode so you cannot change your mind halfway.</dd>
+      </dl>
+    </section>
+
+    <section id="download">
+      <h2>Download and install</h2>
+      <p><a class="button" href="https://github.com/mradifhassan/Muraqabah/archive/refs/heads/main.zip">Download ZIP</a>
+         <a href="https://github.com/mradifhassan/Muraqabah">View on GitHub</a></p>
+      <h3>Chrome and Brave</h3>
+      <ol>
+        <li>Extract the ZIP file.</li>
+        <li>Open <code>chrome://extensions</code> or <code>brave://extensions</code>.</li>
+        <li>Turn on <strong>Developer mode</strong> in the top-right corner.</li>
+        <li>Click <strong>Load unpacked</strong> and choose the extracted folder that contains <code>manifest.json</code>.</li>
+        <li>Pin Muraqabah, open it, and pull the lamp cord.</li>
+        <li>Reload any open Facebook or YouTube tabs.</li>
+      </ol>
+      <h3>Firefox (142 or newer)</h3>
+      <ol>
+        <li>Extract the ZIP file and run <code>python3 scripts/build-firefox.py</code> in the folder.</li>
+        <li>At <a href="https://addons.mozilla.org/developers/">addons.mozilla.org/developers</a>, choose <strong>Submit a New Add-on</strong>, then <strong>On your own</strong>, and upload <code>muraqabah-firefox.zip</code>.</li>
+        <li>After approval, download the signed <code>.xpi</code> file.</li>
+        <li>Open <code>about:addons</code>, click the gear icon, choose <strong>Install Add-on From File</strong> and select it.</li>
+        <li>Allow access to Facebook and YouTube if it is off, then reload those tabs.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Good to know</h2>
+      <ul>
+        <li>Settings stay in your browser. The extension sends nothing to its developer.</li>
+        <li>Checking descriptions loads each video’s page from YouTube, so it is slower and uses more data. You can turn it off.</li>
+        <li>It works on the websites in your desktop browser, not in the phone apps.</li>
+        <li>A video that never mentions your word anywhere in its text cannot be detected.</li>
+        <li>Facebook and YouTube change their pages often. If something slips through, please report it on GitHub.</li>
+        <li>You can always remove an extension from your browser. Strict Mode is a commitment aid, not a security lock.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Muraqabah, developed by <a href="https://github.com/shahriarnafissiam">shahriarnafissiam</a> and <a href="https://github.com/mradifhassan">Muhammad Radif Hassan</a>.</footer>
+</body>
+</html>

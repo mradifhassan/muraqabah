@@ -1,0 +1,16 @@
+html.mq-grayscale { filter: grayscale(1) !important; }
+
+.mq-overlay {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px; text-align: center;
+  background: #06110d; color: #e6fbfd;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+.mq-overlay.mq-in-player { position: absolute; z-index: 1000; }
+.mq-overlay h2 { margin: 0; font-size: 22px; color: #f5c451; }
+.mq-overlay p { margin: 0; max-width: 420px; }
+.mq-overlay button {
+  padding: 8px 20px; border-radius: 8px; border: 1px solid #34d399;
+  background: transparent; color: #a7f3d0; font-weight: 700; cursor: pointer;
+}

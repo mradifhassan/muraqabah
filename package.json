@@ -1,0 +1,11 @@
+{
+  "name": "muraqabah",
+  "version": "9.0.0",
+  "private": true,
+  "description": "Distraction-free Facebook and YouTube browser extension",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/extension.e2e.js"
+  },
+  "devDependencies": { "playwright": "^1.40.0" }
+}
